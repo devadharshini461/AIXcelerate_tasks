@@ -4,7 +4,7 @@ class Player():
         self.name=name
         self.team=team
         self.performances=[]
-        if role in ["Batter", "Bowler", "All-rounder", "Wicketkeeper"]:
+        if role.lower() in ["batter", "bowler", "all-rounder", "wicketkeeper"]:
             self.role=role
         else:
             raise ValueError("Invalid Role")
@@ -117,14 +117,18 @@ class Player():
         self.economy=self.bowlingeconomy()
 
     def displayprofile(self):
+        print("\n")
         print(f"Name:{self.name} ({self.team},{self.role})")
         print(f"Innings:{self.matches} | Runs: {self.totalruns} | Highest:{self.high} | 50s:{self.fifties} | 100s:{self.hundreds}")
-        print(f"Average:{self.average} | Strike Rate:{self.strikerate}")
+        if self.strikerate == "N/A":
+            print(f"Average:{self.average} | Strike Rate:N/A")
+        else:
+            print(f"Average:{self.average} | Strike Rate:{self.strikerate:.2f}")
 
         print(f"Bowling: {self.bestbowling}/{self.bestrunc}")
         print(f"Economy: {self.economy}")
 
-    def toprunscorers():
+    def toprunscorers(players):
         sortedplayers = sorted(
             players,
             key=lambda p: p.totalruns,
@@ -134,7 +138,7 @@ class Player():
         for p in sortedplayers[:5]:
             print(p.name, "-", p.totalruns)
 
-    def topwickettakers():
+    def topwickettakers(players):
         sortedplayers = sorted(
             players,
             key=lambda p: p.wickets,
@@ -144,7 +148,7 @@ class Player():
         for p in sortedplayers[:5]:
             print(p.name, "-", p.wickets)
 
-    def teamtotals():
+    def teamtotals(players):
         totals = {}
         for p in players:
             if p.team not in totals:
@@ -154,20 +158,48 @@ class Player():
         for team, runs in totals.items():
             print(team, "-", runs)
 
+def load():
+    players = []
 
-players = []
+    with open("players.txt", "r") as file:
+        for line in file:
+            data = line.strip().split("|")
+            p = Player(data[0], data[1], data[2], data[3])
+            p.performance()
+            p.profile()
+            players.append(p)
+    return players
 
-with open("players.txt", "r") as file:
-    for line in file:
-        data = line.strip().split("|")
-        p = Player(data[0], data[1], data[2], data[3])
-        p.performance()
-        p.profile()
-        p.displayprofile()
-        players.append(p)
-
-Player.toprunscorers()
-Player.topwickettakers()
-Player.teamtotals()
-
-Player.addplayer()
+def main():
+    players=load()
+    while True:
+        print("\n===== CRICKET PLAYER STATISTICS =====")
+        print("1. Add Player")
+        print("2. Record Performance")
+        print("3. Display Player Profiles")
+        print("4. Top 5 Run Scorers")
+        print("5. Top 5 Wicket Takers")
+        print("6. Team Totals")
+        print("7. Exit")
+        choice = input("Enter your choice: ")
+        if choice == "1":
+            Player.addplayer()
+        elif choice == "2":
+            Player.recordperformance()
+        elif choice == "3":
+            for p in players:
+                p.performance()
+                p.profile()
+                p.displayprofile()
+        elif choice == "4":
+            Player.toprunscorers(players)
+        elif choice == "5":
+            Player.topwickettakers(players)
+        elif choice == "6":
+            Player.teamtotals(players)
+        elif choice == "7":
+            print("Thank you!")
+            break
+        else:
+            print("Invalid Choice!")
+main()
