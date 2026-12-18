@@ -128,35 +128,33 @@ class Player():
         print(f"Bowling: {self.bestbowling}/{self.bestrunc}")
         print(f"Economy: {self.economy}")
 
-    def toprunscorers(players):
-        sortedplayers = sorted(
-            players,
-            key=lambda p: p.totalruns,
-            reverse=True
-        )
-        print("\nTop 5 Run Scorers")
-        for p in sortedplayers[:5]:
-            print(p.name, "-", p.totalruns)
-
-    def topwickettakers(players):
-        sortedplayers = sorted(
-            players,
-            key=lambda p: p.wickets,
-            reverse=True
-        )
-        print("\nTop 5 Wicket Takers")
-        for p in sortedplayers[:5]:
-            print(p.name, "-", p.wickets)
-
-    def teamtotals(players):
-        totals = {}
-        for p in players:
-            if p.team not in totals:
-                totals[p.team] = 0
-            totals[p.team] += p.totalruns
-        print("\nTeam Totals")
-        for team, runs in totals.items():
-            print(team, "-", runs)
+def toprunscorers(players):
+    sortedplayers = sorted(
+        players,
+        key=lambda p: p.totalruns,
+        reverse=True
+    )
+    print("\nTop 5 Run Scorers")
+    for p in sortedplayers[:5]:
+        print(p.name, "-", p.totalruns)
+def topwickettakers(players):
+    sortedplayers = sorted(
+        players,
+        key=lambda p: p.wickets,
+        reverse=True
+    )
+    print("\nTop 5 Wicket Takers")
+    for p in sortedplayers[:5]:
+        print(p.name, "-", p.wickets)
+def teamtotals(players):
+    totals = {}
+    for p in players:
+        if p.team not in totals:
+            totals[p.team] = 0
+        totals[p.team] += p.totalruns
+    print("\nTeam Totals")
+    for team, runs in totals.items():
+        print(team, "-", runs)
 
 def load():
     players = []
@@ -192,11 +190,11 @@ def main():
                 p.profile()
                 p.displayprofile()
         elif choice == "4":
-            Player.toprunscorers(players)
+            toprunscorers(players)
         elif choice == "5":
-            Player.topwickettakers(players)
+            topwickettakers(players)
         elif choice == "6":
-            Player.teamtotals(players)
+            teamtotals(players)
         elif choice == "7":
             print("Thank you!")
             break
