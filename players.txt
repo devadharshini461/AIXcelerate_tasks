@@ -1,0 +1,4 @@
+PL01|Arun|CSE Strikers|Batter
+PL02|Bala|IT Warriors|Bowler
+PL03|Charan|CSE Strikers|All-rounder
+PL04|David|IT Warriors|Wicketkeeper
