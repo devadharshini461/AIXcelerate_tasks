@@ -9,19 +9,19 @@ class Player():
         else:
             raise ValueError("Invalid Role")
 
-    def addplayer(self):
+    def addplayer():
         id = input("Enter Player ID: ")
         name = input("Enter Name: ")
         team = input("Enter Team: ")
         role = input("Enter Role: ")
-        if role not in ["Batter", "Bowler", "All-rounder", "Wicketkeeper"]:
+        if role.lower() not in ["batter", "bowler", "all-rounder", "wicketkeeper"]:
             print("Invalid Role")
             return
         with open("players.txt", "a") as file:
-            file.write(f"{id}|{name}|{team}|{role}\n")
+            file.write(f"\n{id}|{name}|{team}|{role}")
         print("Player added successfully")
 
-    def recordperformance(self):
+    def recordperformance():
         id = input("Enter Player ID: ")
         matchno = input("Enter Match Number: ")
         runs = input("Enter Runs: ")
@@ -32,8 +32,8 @@ class Player():
         wickets = input("Enter Wickets: ")
         with open("innings.txt", "a") as file:
             file.write(
-                f"{id}|{matchno}|{runs}|{balls}|{out}|"
-                f"{overs}|{runsconceded}|{wickets}\n"
+                f"\n{id}|{matchno}|{runs}|{balls}|{out}|"
+                f"{overs}|{runsconceded}|{wickets}"
             )
         print("Performance recorded successfully")
 
@@ -124,7 +124,7 @@ class Player():
         print(f"Bowling: {self.bestbowling}/{self.bestrunc}")
         print(f"Economy: {self.economy}")
 
-    def toprunscorers(self):
+    def toprunscorers():
         sortedplayers = sorted(
             players,
             key=lambda p: p.totalruns,
@@ -134,7 +134,7 @@ class Player():
         for p in sortedplayers[:5]:
             print(p.name, "-", p.totalruns)
 
-    def topwickettakers(self):
+    def topwickettakers():
         sortedplayers = sorted(
             players,
             key=lambda p: p.wickets,
@@ -144,7 +144,7 @@ class Player():
         for p in sortedplayers[:5]:
             print(p.name, "-", p.wickets)
 
-    def teamtotals(self):
+    def teamtotals():
         totals = {}
         for p in players:
             if p.team not in totals:
@@ -166,3 +166,8 @@ with open("players.txt", "r") as file:
         p.displayprofile()
         players.append(p)
 
+Player.toprunscorers()
+Player.topwickettakers()
+Player.teamtotals()
+
+Player.addplayer()
